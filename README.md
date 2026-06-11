@@ -59,8 +59,16 @@ El repo ya trae `render.yaml`, `Procfile`, `runtime.txt` y los `.parquet` en
 Para actualizar datos: re-corre el ETL local, commitea los `.parquet`, push →
 Render redeploya solo.
 
-> ⚠️ La URL de Render es pública. Los datos incluyen sueldos por empleado.
-> Considera proteger con contraseña (auth básica) antes de compartir el link.
+### Contraseña (auth básica)
+
+La app trae auth básica HTTP activada por variables de entorno. En Render define:
+
+- `DASH_USER` = usuario
+- `DASH_PASS` = contraseña
+
+Con esas variables, el dashboard pide login. Si no están definidas (p. ej. en
+local), la auth queda **deshabilitada**. Cámbialas cuando quieras desde el panel
+de Render → Environment.
 
 ## Supuestos del modelo (editables)
 

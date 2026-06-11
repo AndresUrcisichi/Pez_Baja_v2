@@ -8,10 +8,12 @@ Correr:  python app.py   ->  http://127.0.0.1:8050
 """
 from __future__ import annotations
 import io
+import os
 import datetime as dt
 import pandas as pd
 import dash
 from dash import dcc, html, dash_table, Input, Output, State, ctx, no_update
+from flask import request, Response
 import plotly.graph_objects as go
 import plotly.express as px
 
@@ -56,6 +58,21 @@ CLASIF_COLORS = {
 
 app = dash.Dash(__name__, title="PEZ BAJA · Finanzas")
 server = app.server
+
+# --- auth básica opcional (vía env DASH_USER / DASH_PASS). Off si no hay env --
+_AUTH_USER = os.environ.get("DASH_USER")
+_AUTH_PASS = os.environ.get("DASH_PASS")
+
+
+@server.before_request
+def _require_auth():
+    if not _AUTH_USER:                       # sin credenciales -> auth deshabilitada
+        return None
+    a = request.authorization
+    if a and a.username == _AUTH_USER and a.password == _AUTH_PASS:
+        return None
+    return Response("Acceso restringido", 401,
+                    {"WWW-Authenticate": 'Basic realm="PEZ BAJA"'})
 
 
 # ----------------------------------------------------------------- helpers

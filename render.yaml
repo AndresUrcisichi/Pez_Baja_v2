@@ -9,3 +9,8 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: "3.12.7"
+      # credenciales de acceso (defínelas en el panel de Render, NO en el repo)
+      - key: DASH_USER
+        sync: false
+      - key: DASH_PASS
+        sync: false
