@@ -1,0 +1,8 @@
+Diccionario categorias: 21 entradas
+VENTAS: 162 filas, 1 descartadas (sin fecha/total)
+NOMINA: 128 filas, 0 descartadas | total $594,071
+AUDITADA gastos: 2198 filas, 0 descartadas | total $1,066,417
+GERENTE gastos: 1240 filas, 3 descartadas | total $729,262 | sin clasificar (Otros): 97 (8%) | nomina embebida excluida: 14 filas $176,583
+  Auditada: $1,066,417 en 12 periodos
+  Gerente: $729,262 en 9 periodos
+VENTAS total: $1,507,350

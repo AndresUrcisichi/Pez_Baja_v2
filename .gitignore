@@ -1,0 +1,15 @@
+# entorno
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# locks de LibreOffice
+.~lock.*#
+
+# logs / temporales
+data/server.log
+*.original.md
+
+# OS
+.DS_Store
