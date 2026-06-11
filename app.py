@@ -89,7 +89,7 @@ def pct(x, d=1):
 
 
 def kpi_card(label, value, sub=None, tone="neutral"):
-    color = {"good": "#3fb950", "bad": "#f85149", "neutral": "#c9d1d9"}[tone]
+    color = {"good": "#1a7f37", "bad": "#cf222e", "neutral": "#1f2328"}[tone]
     return html.Div(className="kpi", children=[
         html.Div(label, className="kpi-label"),
         html.Div(value, className="kpi-value", style={"color": color}),
@@ -164,8 +164,8 @@ def fig_vertical(vt):
 
 
 _LAYOUT = dict(
-    template="plotly_dark", paper_bgcolor="#0d1117", plot_bgcolor="#0d1117",
-    font=dict(color="#c9d1d9"), margin=dict(l=40, r=20, t=50, b=40),
+    template="plotly_white", paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+    font=dict(color="#1f2328"), margin=dict(l=40, r=20, t=50, b=40),
     legend=dict(orientation="h", y=-0.2), height=380,
 )
 
@@ -182,11 +182,13 @@ def _table(df, money_cols=(), pct_cols=(), **kw):
         data=d.to_dict("records"),
         columns=[{"name": c, "id": c} for c in d.columns],
         style_as_list_view=True,
-        style_header={"backgroundColor": "#161b22", "color": "#c9d1d9",
-                      "fontWeight": "bold", "border": "none"},
-        style_cell={"backgroundColor": "#0d1117", "color": "#c9d1d9",
-                    "border": "none", "padding": "6px 10px",
+        style_header={"backgroundColor": "#f6f8fa", "color": "#1f2328",
+                      "fontWeight": "bold", "borderBottom": "1px solid #d0d7de"},
+        style_cell={"backgroundColor": "#ffffff", "color": "#1f2328",
+                    "borderBottom": "1px solid #eaeef2", "padding": "6px 10px",
                     "fontFamily": "system-ui", "fontSize": "13px"},
+        style_data_conditional=[{"if": {"row_index": "odd"},
+                                 "backgroundColor": "#f6f8fa"}],
         **kw)
 
 
